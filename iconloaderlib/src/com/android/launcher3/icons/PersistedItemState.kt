@@ -36,6 +36,8 @@ class PersistedItemState private constructor(private val values: Array<String>) 
 
     fun withLocaleAndSdk(locale: String, sdk: Int) = copy(locale = locale, sdk = sdk.toString())
 
+    fun withLocaleAndVersion(locale: String, version: String) = copy(locale = locale, sdk = version)
+
     fun withTheme(theme: String, isCircle: Boolean) =
         copy(theme = theme, isCircle = isCircle.toString())
 
