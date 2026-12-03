@@ -46,9 +46,7 @@ public class DotRenderer {
 
     private static final String TAG = "DotRenderer";
 
-    // Maintain a cache of largest shadow bitmap used so far (per process) to avoid creating exact
-    // same bitmap multiple times
-    private static Bitmap sCachedShadowBitmap = null;
+    private static volatile Bitmap sCachedShadowBitmap = null;
 
     // The dot size is defined as a percentage of the app icon size.
     private static final float SIZE_PERCENTAGE = 0.228f;
