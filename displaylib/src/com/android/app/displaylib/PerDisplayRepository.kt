@@ -282,10 +282,11 @@ constructor(
         toRemove.forEach { displayId ->
             log("destroying instance for displayId=$displayId.")
             t.traceSyncAndAsync({ "Removing instance for displayId=$displayId" }) {
-                perDisplayInstances.remove(displayId)?.let { instance ->
-                    (instanceProvider as? PerDisplayInstanceProviderWithTeardown)?.destroyInstance(
-                        instance
-                    )
+                synchronized(this) {
+                    perDisplayInstances.remove(displayId)?.let { instance ->
+                        (instanceProvider as? PerDisplayInstanceProviderWithTeardown)
+                            ?.destroyInstance(instance)
+                    }
                 }
             }
         }
@@ -314,7 +315,6 @@ constructor(
         val instance =
             synchronized(this) {
                 // If it doesn't exist, create it and put it in the map.
-
                 perDisplayInstances.computeIfAbsent(displayId) { key ->
                     if (
                         createInstanceEagerly &&
